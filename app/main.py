@@ -1,11 +1,12 @@
+from datetime import UTC, datetime
+
 from fastapi import FastAPI
-from datetime import datetime, timezone
 
 #create the FastAPI application
 
 app= FastAPI(
-    title= "secure DevSecOps API",
-    description= "a demonstration of a secure DevSecOps API built with FastAPI",
+    title= "Secure DevSecOps API",
+    description= "A demonstration of a secure DevSecOps API built with FastAPI",
     version= "1.0.0"
 )
 
@@ -19,6 +20,6 @@ def root():
 def health_check():
     return{
         "status":"healthy",
-        "timestamp": datetime.now(timezone.utc).isoformat()
+        "timestamp": datetime.now(UTC).isoformat()
     }
 
